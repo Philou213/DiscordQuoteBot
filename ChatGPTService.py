@@ -9,12 +9,12 @@ openai.api_key = api_key
 
 def generatePrompt(promptArg):
     response = openai.Completion.create(
-        engine="text-davinci-002",
+        engine="text-davinci-003",
         prompt=promptArg,
         max_tokens=2048,
         n=1,
         stop=None,
-        temperature=0.5,
+        temperature=1.0,
     )
     
     output = response.choices[0].text.strip()
