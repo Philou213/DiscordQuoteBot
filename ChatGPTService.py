@@ -1,4 +1,3 @@
-import openai_secret_manager
 import openai
 
 # Authenticate with the OpenAI API
