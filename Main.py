@@ -1,0 +1,3 @@
+import DiscordWebhook
+
+DiscordWebhook.sendQuote()

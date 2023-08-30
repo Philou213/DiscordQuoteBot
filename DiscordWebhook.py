@@ -7,5 +7,3 @@ def sendQuote():
     for webhookUrl in WEBHOOKS_URL:
         webhook = DiscordWebhook(url=webhookUrl, content=quote)
         response = webhook.execute()
-
-sendQuote()
