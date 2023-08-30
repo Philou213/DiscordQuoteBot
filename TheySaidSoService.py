@@ -9,7 +9,7 @@ def getApiToken():
 language = 'fr'
 api_token = getApiToken()
 
-url = 'https://quotes.rest/qod/languages'
+url = 'https://quotes.rest/qod'
 headers = {'content-type': 'application/json',
 	   'X-TheySaidSo-Api-Secret': format(api_token)}
 
