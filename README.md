@@ -8,4 +8,4 @@ This repository is for my discord bot that writes quote
 
 ## How it works
 
-1. Run Main.py
+1. Run Main.py to send a quote to each webhooks

@@ -1,6 +1,6 @@
 import requests
 
-TOKEN_FILE_LOCATION = "THEY_SAID_SO_TOKEN.txt"
+TOKEN_FILE_LOCATION = "keys/THEY_SAID_SO_TOKEN.txt"
 def getApiToken():
     with open(TOKEN_FILE_LOCATION, "r") as f:
         api_key = f.read().strip()

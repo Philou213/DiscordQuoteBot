@@ -1,7 +1,7 @@
 from discord_webhook import DiscordWebhook
 import QuoteService
 
-DISCORD_WEBHOOKS_FILE_LOCATION = "DISCORD_WEBHOOKS.txt"
+DISCORD_WEBHOOKS_FILE_LOCATION = "keys/DISCORD_WEBHOOKS.txt"
 PING = "@everyone"
 QUOTE_MESSAGE = "Citation du jour :"
 
