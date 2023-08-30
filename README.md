@@ -1,7 +1,11 @@
 # QuoteBot
 
-This repository is for my discord bot that writes quote coming from Chat-GPT
+This repository is for my discord bot that writes quote
 
 ## Installation
 
 1. Run Initialize.py
+
+## How it works
+
+1. Run Main.py
