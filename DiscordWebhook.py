@@ -1,6 +1,9 @@
 from discord_webhook import DiscordWebhook
+import QuoteService
 
 DISCORD_WEBHOOKS_FILE_LOCATION = "DISCORD_WEBHOOKS.txt"
+PING = "@everyone"
+QUOTE_MESSAGE = "Citation du jour :"
 
 def fetchWebhooks():
     webhookUrl = []
@@ -10,8 +13,9 @@ def fetchWebhooks():
     return webhookUrl
 
 def sendQuote():
-    quote = "Test"
+    quote = QuoteService.getQuote()
+    msg = PING + " " + QUOTE_MESSAGE + " " + quote
     webhooksUrls =  fetchWebhooks()
     for webhookUrl in webhooksUrls:
-        webhook = DiscordWebhook(url=webhookUrl, content=quote)
+        webhook = DiscordWebhook(url=webhookUrl, content=msg)
         response = webhook.execute()
