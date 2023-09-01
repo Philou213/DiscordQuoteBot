@@ -1,3 +1,6 @@
+import RapidAPIService
+
 def getQuote():
-    quote = '"Test" Philou'
+    quoteElements = RapidAPIService.generateRandomQuote()
+    quote = '"' + quoteElements[0] + '" ' + quoteElements[1]
     return quote
