@@ -1,4 +1,7 @@
 import requests
+import sys
+sys.path.append("objects")
+import QuoteObject
 
 url = "https://quotes15.p.rapidapi.com/quotes/random/"
 
@@ -14,4 +17,5 @@ def generateRandomQuote():
     json = response.json()
     author = json['originator']['name']
     quote = json['content']
-    return [quote,author]
+    quoteObject = QuoteObject.createQuote(quote,author)
+    return quoteObject
