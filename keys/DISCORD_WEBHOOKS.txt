@@ -1,1 +1,1 @@
-https://discord.com/api/webhooks/1146497559104331857/Awu1DRWvUotoeKgm0ZTptLHJjN0H5ewITW_EevPl9GNh-cpwkwfr94JLUulvOSnXps_E
+#Insert the discord webhooks url. Make a new line for a new webhook
