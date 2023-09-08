@@ -24,7 +24,6 @@ headers = {
 def isQuoteLengthAcceptable(quote):
     if len(quote) <= MAX_CHARACTERS_QUOTE:
         return True
-    print('long')
     return False
 
 def generateRandomQuote():
@@ -33,7 +32,6 @@ def generateRandomQuote():
         response = requests.get(url, headers=headers, params=querystring)
         json = response.json()
         quote = json['content']
-        print(quote)
         author = json['originator']['name']
         if isQuoteLengthAcceptable(quote):
             quoteAcceptable = True
