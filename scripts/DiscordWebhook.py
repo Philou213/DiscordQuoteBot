@@ -16,6 +16,6 @@ def sendQuote():
     quote = QuoteService.getQuote()
     msg = PING + " " + QUOTE_MESSAGE + " " + quote
     webhooksUrls =  fetchWebhooks()
-    for webhookUrl in webhooksUrls:
-        webhook = DiscordWebhook(url=webhookUrl, content=msg)
-        response = webhook.execute()
+    #for webhookUrl in webhooksUrls:
+    #    webhook = DiscordWebhook(url=webhookUrl, content=msg)
+    #    response = webhook.execute()
