@@ -1,7 +1,7 @@
 from objects import QuoteObject
 
-#Get the french daily quote
+#Get the French daily quote and the author
 
-def getDailyQuote():
-    quoteObject = QuoteObject.createQuote("Les pommes sont vertes","Philou")
+def get_daily_quote():
+    quoteObject = QuoteObject.create_quote("Les pommes sont vertes","Philou")
     return quoteObject

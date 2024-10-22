@@ -3,10 +3,10 @@ import EnglishQuoteService
 
 #Build the quote as text
 
-def getQuote(isFrench):
-    if isFrench:
-        generatedQuote = FrenchQuoteService.getDailyQuote()
+def get_quote(is_french):
+    if is_french:
+        generatedQuote = FrenchQuoteService.get_daily_quote()
     else:
-        generatedQuote = EnglishQuoteService.getDailyQuote()
+        generatedQuote = EnglishQuoteService.get_daily_quote()
     quote = '"' + generatedQuote['quote'] + '" ' + generatedQuote['author']
     return quote

@@ -1,5 +1,5 @@
 #Python object containing a quote
-def createQuote(quote,author):
+def create_quote(quote,author):
     return {
         "author" : author,
         "quote" : quote
