@@ -1,6 +1,12 @@
 import FrenchQuoteService
+import EnglishQuoteService
 
-def getQuote():
-    generatedQuote = FrenchQuoteService.getDailyQuote()
+#Build the quote as text
+
+def getQuote(isFrench):
+    if isFrench:
+        generatedQuote = FrenchQuoteService.getDailyQuote()
+    else:
+        generatedQuote = EnglishQuoteService.getDailyQuote()
     quote = '"' + generatedQuote['quote'] + '" ' + generatedQuote['author']
     return quote

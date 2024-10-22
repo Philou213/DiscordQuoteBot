@@ -1,6 +1,8 @@
 from discord_webhook import DiscordWebhook
 import QuoteService
 
+#Send a daily quote in english/french on all webhooks
+
 DISCORD_WEBHOOKS_FILE_LOCATION = "keys/DISCORD_WEBHOOKS.txt"
 PING = "@everyone"
 QUOTE_MESSAGE = "Citation du jour :"
@@ -12,8 +14,8 @@ def fetchWebhooks():
             webhookUrl.append(line.strip())
     return webhookUrl
 
-def sendQuote():
-    quote = QuoteService.getQuote()
+def sendQuote(isFrench: bool):
+    quote = QuoteService.getQuote(isFrench=isFrench)
     msg = PING + " " + QUOTE_MESSAGE + " " + quote
     webhooksUrls =  fetchWebhooks()
     for webhookUrl in webhooksUrls:
