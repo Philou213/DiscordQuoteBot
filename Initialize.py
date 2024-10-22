@@ -1,7 +1,7 @@
 import subprocess
 
 #Install packages
-packages = ['DiscordWebhook', 'requests']
+packages = ['discord-webhook', 'requests']
 
 for package in packages:
     subprocess.check_call(['pip', 'install', package])

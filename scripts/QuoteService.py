@@ -1,6 +1,6 @@
-import RapidAPIService
+import FrenchQuoteService
 
 def getQuote():
-    generatedQuote = RapidAPIService.generateRandomQuote()
+    generatedQuote = FrenchQuoteService.getDailyQuote()
     quote = '"' + generatedQuote['quote'] + '" ' + generatedQuote['author']
     return quote

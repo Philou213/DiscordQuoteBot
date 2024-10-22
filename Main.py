@@ -1,6 +1,6 @@
 import sys
 sys.path.append("scripts")
-import DiscordWebhook
+from scripts import DiscordWebhook
 
 def sendQuote():
     DiscordWebhook.sendQuote()
