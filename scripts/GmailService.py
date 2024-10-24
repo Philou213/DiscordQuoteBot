@@ -1,5 +1,4 @@
-﻿from __future__ import print_function
-import os.path
+﻿import os.path
 from googleapiclient.discovery import build
 from google_auth_oauthlib.flow import InstalledAppFlow
 from google.auth.transport.requests import Request
@@ -8,15 +7,41 @@ import base64
 from bs4 import BeautifulSoup
 
 # If modifying these SCOPES, delete the token.json file
-SCOPES = ['https://www.googleapis.com/auth/gmail.readonly']
+SCOPES = ['https://www.googleapis.com/auth/gmail.modify']
 QUOTE_IMAGE_REFERENCE = {'sib_img_id': '1'}
 QUOTE_SENDER = "contact@abc-citations.com"
 
 
-def main():
-    """Shows basic usage of the Gmail API.
-    Lists the user's Gmail labels.
+def get_quote():
+    """Get the quote of the most recent email and delete all others
     """
+    service = authentication()
+
+    # Get the list of emails
+    results = service.users().messages().list(userId='me',q=f"from:{QUOTE_SENDER}").execute()
+    messages = results.get('messages', [])
+
+    if not messages:
+        print('No emails.')
+    else:
+        recent_msg = messages[0]
+        quote = get_quote_from_email(service, recent_msg)
+
+        #Delete other emails
+        for i in range(1, len(messages)):
+            msg = messages[i]
+            delete_email(service,msg['id'])
+
+        if quote:
+            return quote
+        else:
+            return None
+
+
+
+
+#Authenticate to the Gmail account
+def authentication():
     creds = None
     # The file token.json stores the user's access and refresh tokens, and is
     # created automatically when the authorization flow completes for the first time
@@ -36,39 +61,9 @@ def main():
 
     # Connect to the Gmail API
     service = build('gmail', 'v1', credentials=creds)
+    return service
 
-    # Get the list of emails
-    results = service.users().messages().list(userId='me',q=f"from:{QUOTE_SENDER}").execute()
-    messages = results.get('messages', [])
-
-    if not messages:
-        print('No emails.')
-    else:
-        recent_msg = messages[0]
-        # Get the email details
-        msg_data = service.users().messages().get(userId='me', id=recent_msg['id']).execute()
-
-        # Decode the email content
-        html_content = get_html_content(msg_data['payload'])
-        if html_content:
-            alt_description = get_image_alt_description(html_content)
-            print("Image alt description:", alt_description)
-        else:
-            print("No HTML content found.")
-
-        for i in range(1, len(messages)):
-            #TODO: DELETE ALL EMAILS
-            msg = messages[i]
-            msg_data = service.users().messages().get(userId='me', id=msg['id']).execute()
-            email_data = msg_data['payload']['headers']
-            for values in email_data:
-                name = values['name']
-                if name == 'Subject':
-                    print("Subject: ", values['value'])
-                if name == 'From':
-                    print("From: ", values['value'])
-
-
+#Get the html content of an email
 def get_html_content(payload):
     """Extract the HTML content from the email payload."""
     if 'parts' in payload:
@@ -89,6 +84,7 @@ def get_html_content(payload):
     # If no HTML content found
     return "No HTML content found."
 
+#Get the image description (the quote)
 def get_image_alt_description(html_content):
     """Extract the alt attribute from an image tag in the HTML content."""
     soup = BeautifulSoup(html_content, 'html.parser')
@@ -96,3 +92,20 @@ def get_image_alt_description(html_content):
     if img_tag and 'alt' in img_tag.attrs:
         return img_tag['alt']
     return "No alt description found."
+
+#Get the quote from an email
+def get_quote_from_email(service,email):
+    msg_data = service.users().messages().get(userId='me', id=email['id']).execute()
+
+    # Decode the email content
+    html_content = get_html_content(msg_data['payload'])
+    if html_content:
+        alt_description = get_image_alt_description(html_content)
+        return alt_description
+    else:
+        print("No HTML content found.")
+
+#Put email to trash
+def delete_email(service, email_id):
+    service.users().messages().trash(userId='me', id=email_id).execute()
+    print(f"Deleted email with ID: {email_id}")
