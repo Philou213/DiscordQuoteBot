@@ -11,7 +11,6 @@ SCOPES = ['https://www.googleapis.com/auth/gmail.modify']
 QUOTE_IMAGE_REFERENCE = {'sib_img_id': '1'}
 QUOTE_SENDER = "contact@abc-citations.com"
 
-
 def get_quote():
     """Get the quote of the most recent email and delete all others
     """

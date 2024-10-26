@@ -1,6 +1,4 @@
-import sys
-sys.path.append("scripts")
-from scripts import DiscordWebhook, FrenchQuoteService
+from scripts import DiscordWebhook
 
 def send_discord_quote():
     DiscordWebhook.send_quote(is_french=True)

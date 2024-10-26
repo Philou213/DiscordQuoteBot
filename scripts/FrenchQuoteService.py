@@ -15,7 +15,10 @@ def get_content(text):
 
 def get_daily_quote():
     quoteMsg = GmailService.get_quote()
-    quote,author = get_content(quoteMsg)
+    quote = None
+    author = None
+    if quoteMsg:
+        quote,author = get_content(quoteMsg)
     if quote is None:
         quote = "La difficulté attire l'esprit de l'invention."
     if author is None:
